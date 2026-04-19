@@ -6,14 +6,16 @@ library(jsonlite)
 
 #* Plot salary by department
 #* @post /plot_salary
+#* @param Intial_Department:[string] Department names
+#* @param Initial_Salary:[number] Salary values
 #* @serializer png
-function(req) {
+function(Intial_Department, Initial_Salary) {
   tryCatch({
-    body <- fromJSON(req$postBody)
-    df <- as.data.frame(body)
-    
-    # Print column names to logs for debugging
-    message("Received columns: ", paste(names(df), collapse=", "))
+    df <- data.frame(
+      Intial_Department = Intial_Department,
+      Initial_Salary = as.numeric(Initial_Salary)
+    )
+    message("Columns: ", paste(names(df), collapse=", "))
     message("Rows: ", nrow(df))
     
     ggplot(df, aes(x = Intial_Department, y = Initial_Salary, fill = Intial_Department)) +
